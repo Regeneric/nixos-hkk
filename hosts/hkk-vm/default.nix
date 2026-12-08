@@ -14,7 +14,7 @@
   home-manager = {
     useGlobalPkgs = true;
     useUserPackages = true;
-    users.hkk = ../../home/hkk/variants/hkk-vm.nix;
+    users.hkk = ../../home/hkk/variants/hkk-vm;
   };
 
   # Copy the NixOS configuration file and link it from the resulting system
