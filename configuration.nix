@@ -8,6 +8,8 @@
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
 
+      ./modules/nix.nix
+
       ./modules/boot.nix
       ./modules/networking.nix
       ./modules/locale.nix
