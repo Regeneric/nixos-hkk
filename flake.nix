@@ -2,8 +2,8 @@
   description = "NixOS hkk configuration";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/c8885d2a398f53541d10ffc942829889bb43c941";
-    home-manager.url = "github:nix-community/home-manager/release-26.11";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    home-manager.url = "github:nix-community/home-manager/master";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
   };
 
