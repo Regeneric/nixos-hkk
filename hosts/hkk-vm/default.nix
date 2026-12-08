@@ -1,7 +1,7 @@
 # Help is available in the configuration.nix(5) man page, on
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 
-{ config, pkgs, ... }:
+{ config, pkgs, lib, ... }:
 
 {
   imports = [
@@ -9,7 +9,13 @@
       ../../modules
     ];
 
-  networking.hostName = "nixos";
+  networking.hostName = lib.mkDefault "nixos";
+
+  home-manager = {
+    useGlobalPkgs = true;
+    useUserPackages = true;
+    users.hkk = ../../home/hkk/variants/hkk-vm.nix;
+  };
 
   # Copy the NixOS configuration file and link it from the resulting system
   # (/run/current-system/configuration.nix). This is useful in case you
