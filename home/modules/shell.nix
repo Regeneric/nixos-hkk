@@ -37,5 +37,12 @@
 
       # options = [ "--cmd" "cd" ];    # Zoxide overrides builtin `cd`
     };
+
+    fzf = {
+      enable = lib.mkDefault true;
+      enableZshIntegration = lib.mkDefault true;
+
+      historyWidget.command = lib.mkDefault "";
+    };
   };
 }
