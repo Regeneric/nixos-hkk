@@ -14,11 +14,13 @@
       '';
     };
 
+    # https://starship.rs/
     starship = {
       enable = lib.mkDefault true;
       enableZshIntegration = lib.mkDefault true;
     };
 
+    # https://atuin.sh/
     atuin = {
       enable = lib.mkDefault true;
       enableZshIntegration = lib.mkDefault true;
@@ -31,6 +33,7 @@
       };
     };
 
+    # https://zoxide.org/
     zoxide = {
       enable = lib.mkDefault true;
       enableZshIntegration = lib.mkDefault true;
@@ -38,11 +41,20 @@
       # options = [ "--cmd" "cd" ];    # Zoxide overrides builtin `cd`
     };
 
+    # https://github.com/junegunn/fzf
     fzf = {
       enable = lib.mkDefault true;
       enableZshIntegration = lib.mkDefault true;
 
       historyWidget.command = lib.mkDefault "";
+    };
+
+    # https://direnv.net/
+    direnv = {
+      enable = lib.mkDefault true;
+      enableZshIntegration = lib.mkDefault true;
+      enableGitIntegration = lib.mkDefault true;
+      nix-direnv.enable = lib.mkDefault true;
     };
   };
 }

@@ -4,6 +4,7 @@
   programs = {
     bash.enable = lib.mkDefault true;
     zsh.enable = lib.mkDefault true;
+    nushell.enable = lib.mkDefault true;
   };
 
   users.users."hkk" = {
