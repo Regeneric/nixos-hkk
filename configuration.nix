@@ -11,6 +11,8 @@
 
       ./modules/boot.nix
       ./modules/networking.nix
+      ./modules/locale.nix
+      ./modules/users.nix
     ];
 
   networking.hostName = "nixos";
@@ -18,15 +20,6 @@
   # Configure network proxy if necessary
   # networking.proxy.default = "http://user:password@proxy:port/";
   # networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
-
-
-  # Define a user account. Don't forget to set a password with ‘passwd’.
-  users.users."hkk" = {
-    isNormalUser = true;
-    description = "hkk";
-    extraGroups = [ "networkmanager" "wheel" ];
-    packages = with pkgs; [];
-  };
 
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
