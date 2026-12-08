@@ -6,9 +6,9 @@
   };
 
   outputs = { self, nixpkgs }: {
-    nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
+    nixosConfigurations.hkk-vm = nixpkgs.lib.nixosSystem {
       modules = [
-        ./configuration.nix
+        ./hosts/hkk-vm
       ];
     };
   };
