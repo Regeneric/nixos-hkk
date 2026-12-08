@@ -25,5 +25,10 @@
         update_check = lib.mkDefault false;
       };
     };
+
+    zoxide = {
+      enable = lib.mkDefault true;
+      enableZshIntegration = lib.mkDefault true;
+    };
   };
 }
