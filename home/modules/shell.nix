@@ -13,5 +13,15 @@
       enable = lib.mkDefault true;
       enableZshIntegration = lib.mkDefault true;
     };
+
+    atuin = {
+      enable = lib.mkDefault true;
+      enableZshIntegration = lib.mkDefault true;
+
+      settings = {
+        auto_sync = lib.mkDefault false;
+        update_check = lib.mkDefault false;
+      };
+    };
   };
 }
