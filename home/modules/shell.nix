@@ -7,6 +7,11 @@
       enableCompletion = lib.mkDefault true;
       autosuggestion.enable = lib.mkDefault true;
       syntaxHighlighting.enable = lib.mkDefault true;
+
+      initContent = ''
+        bindkey '^[[1;5D' backward-word
+        bindkey '^[[1;5C' forward-word
+      '';
     };
 
     starship = {
@@ -29,6 +34,8 @@
     zoxide = {
       enable = lib.mkDefault true;
       enableZshIntegration = lib.mkDefault true;
+
+      # options = [ "--cmd" "cd" ];    # Zoxide overrides builtin `cd`
     };
   };
 }
