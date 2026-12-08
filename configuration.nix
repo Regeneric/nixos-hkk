@@ -13,6 +13,8 @@
       ./modules/networking.nix
       ./modules/locale.nix
       ./modules/users.nix
+      ./modules/ssh.nix
+      ./modules/packages.nix
     ];
 
   networking.hostName = "nixos";
@@ -21,8 +23,6 @@
   # networking.proxy.default = "http://user:password@proxy:port/";
   # networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
 
-  # Allow unfree packages
-  nixpkgs.config.allowUnfree = true;
 
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
@@ -40,9 +40,6 @@
   # };
 
   # List services that you want to enable:
-
-  # Enable the OpenSSH daemon.
-  services.openssh.enable = true;
 
   # Open ports in the firewall.
   # networking.firewall.allowedTCPPorts = [ ... ];
