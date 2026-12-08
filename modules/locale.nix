@@ -1,7 +1,9 @@
-{
-  time.timeZone = "Europe/Warsaw";
+{ lib, ... }:
 
-  i18n.defaultLocale = "en_US.UTF-8";
+{
+  time.timeZone = lib.mkDefault "Europe/Warsaw";
+
+  i18n.defaultLocale = lib.mkDefault "en_US.UTF-8";
   i18n.extraLocaleSettings = {
     LC_ADDRESS = "pl_PL.UTF-8";
     LC_IDENTIFICATION = "pl_PL.UTF-8";

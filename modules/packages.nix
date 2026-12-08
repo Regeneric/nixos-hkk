@@ -1,3 +1,5 @@
+{ lib, ... }:
+
 {
-  nixpkgs.config.allowUnfree = true;
+  nixpkgs.config.allowUnfree = lib.mkDefault true;
 }

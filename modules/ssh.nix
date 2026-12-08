@@ -1,3 +1,5 @@
+{ lib, ... }:
+
 {
-  services.openssh.enable = true;
+  services.openssh.enable = lib.mkDefault true;
 }
