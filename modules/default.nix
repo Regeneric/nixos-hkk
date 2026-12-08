@@ -8,5 +8,6 @@
     ./packages.nix
     ./firewall.nix
     ./nix.nix
+    ./swap.nix
   ];
 }

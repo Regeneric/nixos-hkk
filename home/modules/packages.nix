@@ -4,6 +4,7 @@
   programs = {
     git.enable = lib.mkDefault true;
     vim.enable = lib.mkDefault true;
+    htop.enable = lib.mkDefault true;
   };
 
   home.packages = with pkgs; [
