@@ -6,16 +6,7 @@
 {
   imports = [
       ./hardware-configuration.nix
-
-      ../../modules/nix.nix
-
-      ../../modules/boot.nix
-      ../../modules/networking.nix
-      ../../modules/locale.nix
-      ../../modules/users.nix
-      ../../modules/ssh.nix
-      ../../modules/packages.nix
-      ../../modules/firewall.nix
+      ../../modules
     ];
 
   networking.hostName = "nixos";
