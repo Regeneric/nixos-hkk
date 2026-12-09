@@ -19,5 +19,9 @@
         disko.nixosModules.disko
       ];
     };
+
+    packages.x86_64-linux.hkk-restore = import ./modules/hkk-restore.nix {
+      pkgs = nixpkgs.legacyPackages.x86_64-linux;
+    };
   };
 }

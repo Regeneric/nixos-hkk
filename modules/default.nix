@@ -3,6 +3,7 @@
     ./boot.nix
     ./disko.nix
     ./firewall.nix
+    ./hkk-rebuild.nix
     ./locale.nix
     ./networking.nix
     ./nix.nix
