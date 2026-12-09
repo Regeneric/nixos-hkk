@@ -5,6 +5,7 @@
     ./disko.nix
     ./firewall.nix
     ./hkk-rebuild.nix
+    ./journald.nix
     ./locale.nix
     ./networking.nix
     ./nix.nix
