@@ -9,7 +9,7 @@ creation_rules:
           - *admin
           - *hkk-vm
 
-  - path_regex: ^secrets/hkk-vm\.yaml$
+  - path_regex: ^secrets/hkk-vm(-ssh-host)?\.yaml$
     key_groups:
       - age:
           - *admin

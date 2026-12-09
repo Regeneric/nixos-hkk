@@ -8,6 +8,7 @@
     ./hardware-configuration.nix
     ./disko.nix
     ./sops.nix
+    ./ssh.nix
     ../../modules
   ];
 
