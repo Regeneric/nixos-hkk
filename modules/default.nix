@@ -1,6 +1,7 @@
 {
   imports = [
     ./boot.nix
+    ./btrfs.nix
     ./disko.nix
     ./firewall.nix
     ./hkk-rebuild.nix
