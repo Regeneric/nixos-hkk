@@ -5,16 +5,17 @@
 
 {
   imports = [
-      ./hardware-configuration.nix
-      ../../modules
-    ];
+    ./hardware-configuration.nix
+    ./disko.nix
+    ../../modules
+  ];
 
   networking.hostName = lib.mkDefault "nixos";
 
   home-manager = {
     useGlobalPkgs = true;
     useUserPackages = true;
-    users.hkk = ../../home/hkk/variants/hkk-vm;
+    users.hkk = ../../home/hkk/hkk-vm;
   };
 
   # Copy the NixOS configuration file and link it from the resulting system

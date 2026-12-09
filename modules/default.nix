@@ -9,5 +9,6 @@
     ./firewall.nix
     ./nix.nix
     ./swap.nix
+    ./disko.nix
   ];
 }
