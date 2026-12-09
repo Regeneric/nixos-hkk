@@ -1,14 +1,15 @@
 {
   imports = [
     ./boot.nix
-    ./networking.nix
-    ./locale.nix
-    ./users.nix
-    ./ssh.nix
-    ./packages.nix
-    ./firewall.nix
-    ./nix.nix
-    ./swap.nix
     ./disko.nix
+    ./firewall.nix
+    ./locale.nix
+    ./networking.nix
+    ./nix.nix
+    ./packages.nix
+    ./snapshots.nix
+    ./ssh.nix
+    ./swap.nix
+    ./users.nix
   ];
 }
