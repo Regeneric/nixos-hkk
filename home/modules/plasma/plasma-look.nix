@@ -21,7 +21,7 @@
 
       fixedWidth = {
         family = lib.mkDefault "JetBrainsMono Nerd Font Mono";
-        pointSize = lib.mkDefault 11;
+        pointSize = lib.mkDefault 10;
       };
 
       small = {
@@ -42,7 +42,6 @@
       windowTitle = {
         family = lib.mkDefault "Noto Sans";
         pointSize = lib.mkDefault 10;
-        weight = lib.mkDefault "bold";
       };
     };
   };
