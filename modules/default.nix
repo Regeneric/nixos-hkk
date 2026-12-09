@@ -9,6 +9,7 @@
     ./locale.nix
     ./networking.nix
     ./nix.nix
+    ./ntp.nix
     ./packages.nix
     ./snapshots.nix
     ./ssh.nix
