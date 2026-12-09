@@ -1,9 +1,13 @@
-{ lib, ... }:
+{ lib, pkgs, ... }:
 
 {
+  home.packages = [
+    pkgs.whitesur-kde
+  ];
+
   programs.plasma = {
     workspace = {
-      theme = lib.mkDefault "breeze-dark";
+      theme = lib.mkDefault "WhiteSur-dark";
       colorScheme = lib.mkDefault "BreezeDark";
       iconTheme = lib.mkDefault "breeze-dark";
 
@@ -13,10 +17,14 @@
       };
     };
 
+    kwin = {
+      borderlessMaximizedWindows = lib.mkDefault true;
+    };
+
     fonts = {
       general = {
         family = lib.mkDefault "Noto Sans";
-        pointSize = lib.mkDefault 19;
+        pointSize = lib.mkDefault 10;
       };
 
       fixedWidth = {

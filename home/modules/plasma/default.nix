@@ -3,7 +3,7 @@
 {
   imports = [
     ./plasma-look.nix
-    ./latte-dock-ng.nix
+    ./plasma-panels.nix
   ];
 
   programs.plasma = {

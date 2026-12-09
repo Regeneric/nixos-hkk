@@ -96,27 +96,6 @@
         "type": "github"
       }
     },
-    "latte-dock-ng": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1796731564,
-        "narHash": "sha256-aSu+vDFENU5K9H1MTNaGSKIVEh5YqzKj1YuFmfoZ1xE=",
-        "owner": "ruizhi-lab",
-        "repo": "latte-dock-ng",
-        "rev": "b3a49a09529e4d1764959461cea2904a10a708fd",
-        "type": "github"
-      },
-      "original": {
-        "owner": "ruizhi-lab",
-        "ref": "v1.5.3",
-        "repo": "latte-dock-ng",
-        "type": "github"
-      }
-    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1796087880,
@@ -183,7 +162,6 @@
         "disko": "disko",
         "home-manager": "home-manager",
         "lanzaboote": "lanzaboote",
-        "latte-dock-ng": "latte-dock-ng",
         "nixpkgs": "nixpkgs",
         "plasma-manager": "plasma-manager",
         "sops-nix": "sops-nix"

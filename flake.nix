@@ -19,9 +19,6 @@
     plasma-manager.url = "github:nix-community/plasma-manager";
     plasma-manager.inputs.nixpkgs.follows = "nixpkgs";
     plasma-manager.inputs.home-manager.follows = "home-manager";
-
-    latte-dock-ng.url = "github:ruizhi-lab/latte-dock-ng/v1.5.3";
-    latte-dock-ng.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs = { 
@@ -31,8 +28,7 @@
     disko, 
     sops-nix, 
     lanzaboote, 
-    plasma-manager,
-    latte-dock-ng
+    plasma-manager
   } : {
     nixosConfigurations.hkk-vm = nixpkgs.lib.nixosSystem {
       modules = [
@@ -45,11 +41,7 @@
         {
           home-manager.sharedModules = [
             plasma-manager.homeModules.plasma-manager
-          ];
-          
-          home-manager.extraSpecialArgs = {
-            latteDockPackage = self.packages.x86_64-linux.latte-dock-ng;
-          };
+          ]; 
         }
       ];
     };
@@ -58,8 +50,6 @@
       hkk-restore = import ./packages/hkk-restore {
         pkgs = nixpkgs.legacyPackages.x86_64-linux;
       };
-
-      latte-dock-ng = latte-dock-ng.packages.x86_64-linux.default;
     };
   };
 }
