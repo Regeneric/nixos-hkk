@@ -16,6 +16,7 @@
     ./snapshots.nix
     ./sops.nix
     ./ssh.nix
+    ./ssh-keys.nix
     ./swap.nix
     ./users.nix
   ];
