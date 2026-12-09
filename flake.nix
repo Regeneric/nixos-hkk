@@ -9,14 +9,18 @@
 
     disko.url = "github:nix-community/disko";
     disko.inputs.nixpkgs.follows = "nixpkgs";
+
+    sops-nix.url = "github:Mic92/sops-nix";
+    sops-nix.inputs.nixpkgs.follows = "nixpkgs";
   };
 
-  outputs = { self, nixpkgs, home-manager, disko }: {
+  outputs = { self, nixpkgs, home-manager, disko, sops-nix }: {
     nixosConfigurations.hkk-vm = nixpkgs.lib.nixosSystem {
       modules = [
         ./hosts/hkk-vm
         home-manager.nixosModules.home-manager
         disko.nixosModules.disko
+        sops-nix.nixosModules.sops
       ];
     };
 

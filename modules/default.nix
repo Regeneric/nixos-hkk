@@ -4,6 +4,7 @@
     ./btrfs.nix
     ./disko.nix
     ./firewall.nix
+    ./firmware.nix
     ./hkk-rebuild.nix
     ./journald.nix
     ./locale.nix
@@ -11,7 +12,9 @@
     ./nix.nix
     ./ntp.nix
     ./packages.nix
+    ./power.nix
     ./snapshots.nix
+    ./sops.nix
     ./ssh.nix
     ./swap.nix
     ./users.nix

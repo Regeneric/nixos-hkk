@@ -1,4 +1,4 @@
-{ lib, pkgs, ... }:
+{ config, lib, pkgs, ... }:
 
 {
   programs = {
@@ -7,11 +7,28 @@
     nushell.enable = lib.mkDefault true;
   };
 
-  users.users."hkk" = {
-    isNormalUser = true;
-    description = "hkk";
-    extraGroups = [ "networkmanager" "wheel" ];
-    useDefaultShell = false;
-    shell = lib.mkDefault pkgs.zsh;
+  sops.secrets = {
+    hkk-password.neededForUsers = true;
+    root-password.neededForUsers = true;
+  };
+
+  users = {
+    mutableUsers = lib.mkDefault false;
+
+    users = {
+      root = {
+        hashedPasswordFile = config.sops.secrets.root-password.path;
+      };
+
+      hkk = {
+        isNormalUser = true;
+        description = "hkk";
+        extraGroups = [ "networkmanager" "wheel" ];
+        useDefaultShell = false;
+        shell = lib.mkDefault pkgs.zsh;
+
+        hashedPasswordFile = config.sops.secrets.hkk-password.path;
+      };
+    };
   };
 }
