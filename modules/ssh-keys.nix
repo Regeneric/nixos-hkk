@@ -29,5 +29,14 @@ in
         path = "${user.home}/.ssh/${file}";
       };
     }) files
-  );
+  ) // {
+    ssh-config = {
+      sopsFile = ../secrets/ssh-config.enc;
+      format = "binary";
+      owner = user.name;
+      group = user.group;
+      mode = "0400";
+      path = "${user.home}/.ssh/config";
+    };
+  };
 }

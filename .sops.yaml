@@ -3,7 +3,7 @@ keys:
   - &hkk-vm age1ljpdg2nhxlhpj62j4laktm0tpqtac6vlp24cfzpjant5j5qdfc9sn5ll4k
 
 creation_rules:
-  - path_regex: ^secrets/common\.yaml$
+  - path_regex: ^secrets/(common\.yaml|ssh-config\.enc)$
     key_groups:
       - age:
           - *admin
