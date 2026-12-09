@@ -1,5 +1,7 @@
 {
   imports = [
+    ./audio.nix
+    ./bluetooth.nix
     ./boot.nix
     ./btrfs.nix
     ./disko.nix
@@ -13,6 +15,7 @@
     ./nix.nix
     ./ntp.nix
     ./packages.nix
+    ./plasma.nix
     ./plymouth.nix
     ./power.nix
     ./secure-boot.nix

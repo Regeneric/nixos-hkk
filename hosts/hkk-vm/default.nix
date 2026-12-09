@@ -6,6 +6,7 @@
 {
   imports = [
     ./hardware-configuration.nix
+    ./bluetooth.nix
     ./disko.nix
     ./sops.nix
     ./ssh.nix
