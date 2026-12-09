@@ -37,7 +37,7 @@ in
       keys = {
         pk = key "PK";
         kek = key "KEK";
-        db = key "DB";
+        db = key "db";
       };
     };
 }

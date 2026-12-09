@@ -46,6 +46,22 @@
       ];
     };
 
+    nixosConfigurations.hkk-tp = nixpkgs.lib.nixosSystem {
+      modules = [
+        ./hosts/hkk-tp
+        home-manager.nixosModules.home-manager
+        disko.nixosModules.disko
+        sops-nix.nixosModules.sops
+        lanzaboote.nixosModules.lanzaboote      
+
+        {
+          home-manager.sharedModules = [
+            plasma-manager.homeModules.plasma-manager
+          ];
+        }
+      ];
+    };
+
     packages.x86_64-linux = {
       hkk-restore = import ./packages/hkk-restore {
         pkgs = nixpkgs.legacyPackages.x86_64-linux;
