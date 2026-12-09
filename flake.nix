@@ -12,15 +12,19 @@
 
     sops-nix.url = "github:Mic92/sops-nix";
     sops-nix.inputs.nixpkgs.follows = "nixpkgs";
+
+    lanzaboote.url = "github:nix-community/lanzaboote/v1.2.0";
+    lanzaboote.inputs.nixpkgs.follows = "nixpkgs";
   };
 
-  outputs = { self, nixpkgs, home-manager, disko, sops-nix }: {
+  outputs = { self, nixpkgs, home-manager, disko, sops-nix, lanzaboote }: {
     nixosConfigurations.hkk-vm = nixpkgs.lib.nixosSystem {
       modules = [
         ./hosts/hkk-vm
         home-manager.nixosModules.home-manager
         disko.nixosModules.disko
         sops-nix.nixosModules.sops
+        lanzaboote.nixosModules.lanzaboote
       ];
     };
 

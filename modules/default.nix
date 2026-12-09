@@ -12,7 +12,9 @@
     ./nix.nix
     ./ntp.nix
     ./packages.nix
+    ./plymouth.nix
     ./power.nix
+    ./secure-boot.nix
     ./snapshots.nix
     ./sops.nix
     ./ssh.nix
