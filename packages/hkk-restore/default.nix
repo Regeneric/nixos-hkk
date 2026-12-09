@@ -15,5 +15,5 @@ pkgs.writeShellApplication {
 
   excludeShellChecks = [ "SC2016" ];
 
-  text = builtins.readFile ./scripts/hkk-restore.sh;
+  text = builtins.readFile ./hkk-restore.sh;
 }
