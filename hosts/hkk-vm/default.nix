@@ -10,6 +10,7 @@
     ./disko.nix
     ./sops.nix
     ./ssh.nix
+    ./u2f.nix
     ../../modules
   ];
 

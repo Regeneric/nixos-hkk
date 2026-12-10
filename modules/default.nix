@@ -16,6 +16,7 @@
     ./nix.nix
     ./ntp.nix
     ./packages.nix
+    ./pam.nix
     ./plasma.nix
     ./plymouth.nix
     ./power.nix

@@ -4,6 +4,10 @@ let
   autologin = config.security.pam.services.sddm-autologin;
 in
 {
+  imports = [
+    ./u2f.nix
+  ];
+
   config = lib.mkIf (
     config.services.desktopManager.plasma6.enable &&
     config.services.displayManager.sddm.enable    &&
