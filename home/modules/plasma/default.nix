@@ -2,6 +2,7 @@
 
 {
   imports = [
+    ./kwallet.nix
     ./plasma-look.nix
     ./plasma-panels.nix
   ];
