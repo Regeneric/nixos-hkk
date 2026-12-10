@@ -59,8 +59,8 @@ pkgs.writeShellApplication {
       cleanup [--drop UUID]
       gc
 
-    Offline data rollback:
-      hkk-restore (Live ISO)
+    Data rollback for the next boot:
+      hkk-restore --help
     HELP
         exit 0
         ;;

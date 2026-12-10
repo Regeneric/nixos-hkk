@@ -8,31 +8,64 @@ valid_id() { [[ $1 =~ ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{
 
 usage() {
   cat <<'HELP'
+hkk-restore restore --online TRANSACTION pre|post root|home|both
+hkk-restore single --online root|home NUMBER
+hkk-restore resume --online
+hkk-restore list --online
+
 hkk-restore restore TOP TRANSACTION pre|post root|home|both|combined [EFI]
 hkk-restore single TOP root|home NUMBER
 hkk-restore resume TOP
 hkk-restore list TOP
 hkk-restore purge TOP RESTORE-ID --yes
-TOP: sole mount of the filesystem, subvolid=5, from Live ISO.
+
+Online restores activate after reboot and keep the original subvolumes.
+TOP: sole offline mount of the filesystem, subvolid=5.
 EFI: by-partuuid path, required for combined restore only.
 HELP
 }
+
+if [[ ${1:-} == --help || ${1:-} == help ]]; then
+  usage
+  exit 0
+fi
 
 [[ $EUID -eq 0 ]] || fail 'Run as root'
 [[ $# -ge 2 ]] || { usage; exit 1; }
 
 cmd=$1
-top=$(realpath -e -- "$2")
+online=false
+
+if [[ $2 == --online ]]; then
+  case $cmd in
+    restore|single|resume|list) ;;
+    *) fail 'Unsupported online action';;
+  esac
+
+  if [[ ${HKK_RESTORE_PRIVATE:-} != 1 ]]; then
+    exec unshare --mount --propagation private -- env HKK_RESTORE_PRIVATE=1 "$0" "$@"
+  fi
+
+  online=true
+  device=$(findmnt -rn -v -M / -t btrfs -o SOURCE) && [[ -b $device ]] || fail 'Cannot identify the mounted Btrfs root device'
+  [[ $(findmnt -rn -M /nix -t btrfs -o FSROOT) == /@nix && $(findmnt -rn -v -M /nix -t btrfs -o SOURCE) == "$device" ]] || fail 'Expected /nix mounted from @nix on the root filesystem'
+
+  top=$(mktemp -d /run/hkk-restore.XXXXXX)
+  trap 'if mountpoint -q "$top"; then umount "$top"; fi; rmdir -- "$top"' EXIT
+  mount -t btrfs -o subvolid=5 "$device" "$top"
+else
+  top=$(realpath -e -- "$2")
+  [[ $top == /mnt/* ]] || fail 'Expected a separate mount under /mnt'
+
+  uuid=$(findmnt -rn -M "$top" -o UUID)
+
+  [[ -n $uuid ]] || fail 'Cannot identify filesystem UUID'
+  [[ $(findmnt -rn -t btrfs -o UUID | grep -Fxc "$uuid") == 1 ]] || fail 'Other mounts of target filesystem exist'
+fi
 shift 2
 
-[[ $top == /mnt/* ]] || fail 'Expected a separate mount under /mnt'
 [[ $(findmnt -rn -M "$top" -o FSTYPE) == btrfs && $(findmnt -rn -M "$top" -o FSROOT) == / ]] || fail 'Mount Btrfs top-level first'
 [[ $(findmnt -rn -M "$top" -o OPTIONS) == rw,* ]] || fail 'Top-level must be writable'
-
-uuid=$(findmnt -rn -M "$top" -o UUID)
-
-[[ -n $uuid ]] || fail 'Cannot identify filesystem UUID'
-[[ $(findmnt -rn -t btrfs -o UUID | grep -Fxc "$uuid") == 1 ]] || fail 'Other mounts of target filesystem exist'
 [[ $(findmnt -rn -R "$top" -o TARGET) == "$top" ]] || fail 'Nested mounts exist'
 [[ $(btrfs inspect-internal rootid "$top") == 5 ]] || fail 'Not subvolid=5'
 
@@ -71,6 +104,18 @@ update() {
 
 subid() {
   btrfs subvolume show "$1" >/dev/null && btrfs inspect-internal rootid "$1"
+}
+
+original_id() {
+  local c=$1 path=/
+
+  if [[ $online == true ]]; then
+    [[ $c == root ]] || path=/home
+    [[ $(findmnt -rn -M "$path" -t btrfs -o FSROOT) == "/@$c" &&
+       $(findmnt -rn -v -M "$path" -t btrfs -o SOURCE) == "$device" ]] || fail "Expected @$c mounted at $path. Reboot after a previous restore before starting another."
+  fi
+
+  subid "$top/@$c"
 }
 
 validate_source() {
@@ -137,9 +182,12 @@ mount_install() {
 }
 
 resume() {
-  local rid source_id phase system mode efi c n src dst old new oldid newid previous
+  local rid source_id phase system mode efi c n src dst old new oldid newid previous online_restore
 
-  [[ -f $journal ]] || fail 'No pending offline restore'
+  [[ -f $journal ]] || fail 'No pending restore'
+
+  online_restore=$(jq -er 'if .online == true then "true" else "false" end' "$journal")
+  [[ $online != true || $online_restore == true ]] || fail 'Pending restore requires an offline mount'
 
   rid=$(jq -er '.restore_id' "$journal")
   valid_id "$rid" || fail 'Invalid restore ID'
@@ -176,14 +224,10 @@ resume() {
 
   sync -f "$gc"
 
-  # Complete each rename sequence idempotently.
-  # Keep every previous subvolume.
   for c in root home; do
     n=$(jq -r --arg c "$c" '.volumes[$c].snapshot // 0' "$journal")
 
     [[ $n != 0 ]] || continue
-
-    src=$(validate_source "$c" "$n" "$source_id" "$phase" "$system")
 
     dst=$top/@$c
     old=$top/@hkk-old-$rid-$c
@@ -196,6 +240,7 @@ resume() {
       [[ -d $dst && $(subid "$dst") == "$oldid" && ! -e $old ]] || fail 'Unexpected original subvolume state'
 
       if [[ ! -e $new ]]; then
+        src=$(validate_source "$c" "$n" "$source_id" "$phase" "$system")
         btrfs subvolume snapshot "$src" "$new"
       fi
 
@@ -207,24 +252,47 @@ resume() {
 
       update '.volumes[$c].new_id=$n' --arg c "$c" --arg n "$newid"
     fi
+  done
 
-    if [[ ! -e $old ]]; then
-      [[ -d $dst && $(subid "$dst") == "$oldid" && -d $new && $(subid "$new") == "$newid" ]] || fail 'Unexpected state before rename'
+  for c in root home; do
+    oldid=$(jq -r --arg c "$c" '.volumes[$c].original_id // empty' "$journal")
+    [[ -n $oldid ]] || continue
 
-      mv -T -- "$dst" "$old"
-      sync -f "$top"
+    dst=$top/@$c
+    old=$top/@hkk-old-$rid-$c
+    new=$top/@hkk-new-$rid-$c
+    newid=$(jq -er --arg c "$c" '.volumes[$c].new_id' "$journal")
+
+    if [[ $online_restore == true ]]; then
+      if [[ ! -e $old ]]; then
+        # After an interrupted exchange, the original is already at $new.
+        if [[ $(subid "$dst") == "$oldid" ]]; then
+          [[ $(subid "$new") == "$newid" ]] || fail 'Unexpected state before exchange'
+          mv --exchange --no-copy -T -- "$dst" "$new"
+          sync -f "$top"
+        fi
+
+        [[ $(subid "$dst") == "$newid" && $(subid "$new") == "$oldid" ]] || fail 'Unexpected state after exchange'
+        mv --no-copy -T -- "$new" "$old"
+        sync -f "$top"
+      fi
+    else
+      if [[ ! -e $old ]]; then
+        [[ $(subid "$dst") == "$oldid" && $(subid "$new") == "$newid" ]] || fail 'Unexpected state before rename'
+        mv -T -- "$dst" "$old"
+        sync -f "$top"
+      fi
+
+      [[ $(subid "$old") == "$oldid" ]] || fail 'Archived subvolume mismatch'
+
+      if [[ ! -e $dst ]]; then
+        [[ $(subid "$new") == "$newid" ]] || fail 'New subvolume missing'
+        mv -T -- "$new" "$dst"
+        sync -f "$top"
+      fi
     fi
 
-    [[ $(subid "$old") == "$oldid" ]] || fail 'Archived subvolume mismatch'
-
-    if [[ ! -e $dst ]]; then
-      [[ -d $new && $(subid "$new") == "$newid" ]] || fail 'New subvolume missing'
-
-      mv -T -- "$new" "$dst"
-      sync -f "$top"
-    fi
-
-    [[ $(subid "$dst") == "$newid" && ! -e $new ]] || fail 'Restored subvolume mismatch'
+    [[ $(subid "$dst") == "$newid" && $(subid "$old") == "$oldid" && ! -e $new ]] || fail 'Restored subvolume mismatch'
 
     update '.volumes[$c].done=true' --arg c "$c"
   done
@@ -240,6 +308,9 @@ resume() {
   sync -f "$state"
 
   printf 'Restore complete: %s\nOriginal subvolumes preserved as @hkk-old-%s-*\n' "$rid" "$rid"
+  if [[ $online == true ]]; then
+    printf 'The restored subvolumes are selected for the next boot.\n'
+  fi
 }
 
 previous_profile() {
@@ -281,6 +352,7 @@ case $cmd in
     esac
 
     if [[ $mode == combined ]]; then
+      [[ $online == false ]] || fail 'Combined restore requires an offline mount'
       [[ -n $efi ]] || fail 'EFI required'
     else
       [[ -z $efi ]] || fail 'Unexpected EFI argument'
@@ -307,7 +379,7 @@ case $cmd in
 
       validate_source "$c" "$n" "$id" "$phase" "$system" >/dev/null
 
-      oldid=$(subid "$top/@$c")
+      oldid=$(original_id "$c")
 
       volumes=$(jq -c --arg c "$c" --arg n "$n" --arg old "$oldid" '.[$c]={snapshot:$n,original_id:$old,new_id:null,done:false}' <<< "$volumes")
     done
@@ -315,7 +387,7 @@ case $cmd in
     previous=$(previous_profile)
     rid=$(uuidgen)
 
-    save -n --arg rid "$rid" --arg id "$id" --arg previous "$previous" --arg phase "$phase" --arg mode "$mode" --arg system "$system" --arg efi "$efi" --argjson volumes "$volumes" '{restore_id:$rid,source_transaction:$id,phase:$phase,mode:$mode,system:$system,previous_profile:$previous,efi:$efi,status:"restoring",created_at:(now|todateiso8601),volumes:$volumes}'
+    save -n --arg rid "$rid" --arg id "$id" --arg previous "$previous" --arg phase "$phase" --arg mode "$mode" --arg system "$system" --arg efi "$efi" --argjson volumes "$volumes" --argjson online "$online" '{restore_id:$rid,source_transaction:$id,phase:$phase,mode:$mode,system:$system,previous_profile:$previous,efi:$efi,status:"restoring",created_at:(now|todateiso8601),volumes:$volumes,online:$online}'
 
     resume;;
 
@@ -330,12 +402,12 @@ case $cmd in
 
     validate_source "$mode" "$n" '' single "$previous" >/dev/null
 
-    oldid=$(subid "$top/@$mode")
+    oldid=$(original_id "$mode")
     rid=$(uuidgen)
 
     volumes=$(jq -cn --arg c "$mode" --arg n "$n" --arg old "$oldid" '{($c):{snapshot:$n,original_id:$old,new_id:null,done:false}}')
 
-    save -n --arg rid "$rid" --arg mode "$mode" --arg previous "$previous" --argjson volumes "$volumes" '{restore_id:$rid,source_transaction:"",phase:"single",mode:$mode,system:$previous,previous_profile:$previous,efi:"",status:"restoring",created_at:(now|todateiso8601),volumes:$volumes}'
+    save -n --arg rid "$rid" --arg mode "$mode" --arg previous "$previous" --argjson volumes "$volumes" --argjson online "$online" '{restore_id:$rid,source_transaction:"",phase:"single",mode:$mode,system:$previous,previous_profile:$previous,efi:"",status:"restoring",created_at:(now|todateiso8601),volumes:$volumes,online:$online}'
 
     resume;;
 

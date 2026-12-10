@@ -694,7 +694,7 @@ hkk-rebuild rollback UUID pre|post [switch|boot]
 hkk-rebuild protect|unprotect UUID
 hkk-rebuild cleanup [--drop UUID]
 hkk-rebuild gc
-Data/combined rollback: hkk-restore from Live ISO.
+Data rollback for the next boot: hkk-restore --help.
 HELP
 }
 
