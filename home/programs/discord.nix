@@ -2,7 +2,27 @@
 
 {
   programs.vesktop = {
+    mutableSettings = lib.mkDefault true;
+    vencord.mutableSettings = lib.mkDefault true;
+
     settings = {
+      appBadge             = lib.mkDefault false;
+      arRPC                = lib.mkDefault false;
+      checkUpdates         = lib.mkDefault false;
+      customTitleBar       = lib.mkDefault true;
+      nativeTitleBar       = lib.mkDefault true;
+      disableMinSize       = lib.mkDefault true;
+      minimizeToTray       = lib.mkDefault true;
+      tray                 = lib.mkDefault true;
+      splashBackground     = lib.mkDefault "#000000";
+      splashColor          = lib.mkDefault "#ffffff";
+      splashTheming        = lib.mkDefault true;
+      staticTitle          = lib.mkDefault true;
+      hardwareAcceleration = lib.mkDefault true;
+      discordBranch        = lib.mkDefault "stable";
+    };
+
+    vencord.settings = {
       autoUpdate 	     = lib.mkDefault false;
       autoUpdateNotification = lib.mkDefault false;
       disableMinSize 	     = lib.mkDefault true;
