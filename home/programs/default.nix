@@ -9,9 +9,10 @@
   home.packages = with pkgs; [];
 
   programs = {
-    git.enable     = lib.mkDefault true;
-    vim.enable     = lib.mkDefault true;
-    htop.enable    = lib.mkDefault true;
+    git.enable       = lib.mkDefault true;
+    vim.enable       = lib.mkDefault true;
+    htop.enable      = lib.mkDefault true;
+    fastfetch.enable = lib.mkDefault true;
 
     vesktop.enable = lib.mkDefault true;
     brave.enable   = lib.mkDefault true;

@@ -45,9 +45,9 @@
         SplitDragHandleSize = lib.mkDefault "SplitDragHandleMedium";
       };
       LightDarkTheme = {
-        SyncProfileWithSystemTheme = lib.mkDefault true;
-        LightThemeProfile          = lib.mkDefault "_builtin_";
-        DarkThemeProfile           = lib.mkDefault "_builtin_";
+        SyncProfileWithSystemTheme = lib.mkDefault false;
+        LightThemeProfile          = lib.mkDefault "hkk";
+        DarkThemeProfile           = lib.mkDefault "hkk";
       };
       ThumbnailsSettings = {
         EnableThumbnails = lib.mkDefault true;
@@ -129,14 +129,14 @@
         };
         "Terminal Features" = {
           BlinkingCursorEnabled  = lib.mkDefault true;
-          AnimatingCursorEnabled = lib.mkDefault true;
+          AnimatingCursorEnabled = lib.mkDefault false;
           BlinkingTextEnabled    = lib.mkDefault true;
           FlowControlEnabled     = lib.mkDefault false;
           BidiRenderingEnabled   = lib.mkDefault true;
           BidiLineLTR            = lib.mkDefault true;
           BidiTableDirOverride   = lib.mkDefault false;
-          BellMode               = lib.mkDefault 2;
-          VerticalLine           = lib.mkDefault true;
+          BellMode               = lib.mkDefault 0;
+          VerticalLine           = lib.mkDefault false;
           VerticalLineAtChar     = lib.mkDefault 80;
           UrlHintsModifiers      = lib.mkDefault "33554432";    # Shift
           ReverseUrlHints        = lib.mkDefault false;
