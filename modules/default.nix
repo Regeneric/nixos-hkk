@@ -27,5 +27,7 @@
     ./ssh-keys.nix
     ./swap.nix
     ./users.nix
+
+    ./programs
   ];
 }
