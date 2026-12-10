@@ -13,7 +13,7 @@
     LC_NUMERIC = lib.mkDefault "pl_PL.UTF-8";
     LC_PAPER = lib.mkDefault "pl_PL.UTF-8";
     LC_TELEPHONE = lib.mkDefault "pl_PL.UTF-8";
-    LC_TIME = lib.mkDefault "en_DK.UTF-8";
+    LC_TIME = lib.mkDefault "en_GB.UTF-8";
   };
 
   services.xserver.xkb = {

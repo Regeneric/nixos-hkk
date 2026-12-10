@@ -7,7 +7,7 @@
 
   programs.plasma = {
     workspace = {
-      theme = lib.mkDefault "WhiteSur-dark";
+      theme = lib.mkDefault "breeze-dark";
       colorScheme = lib.mkDefault "BreezeDark";
       iconTheme = lib.mkDefault "breeze-dark";
 
