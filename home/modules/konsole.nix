@@ -1,108 +1,189 @@
 { config, lib, ... }:
 
 {
-  programs.plasma.configFile."konsolerc" = {
-    "".MenuBar = lib.mkDefault "Disabled";
-
-    "Desktop Entry".DefaultProfile = lib.mkDefault "Profile 1.profile";
-
-    General.ConfigVersion = lib.mkDefault 1;
-
-    KonsoleWindow.UseSingleInstance = lib.mkDefault true;
-
-    MainWindow.MenuBar = lib.mkDefault "Disabled";
-
-    MemorySettings.MemoryLimitValue = lib.mkDefault 512;
-
-    "Notification Messages".CloseAllTabs = lib.mkDefault true;
-
-    PrintOptions = {
-      PrinterFriendly = lib.mkDefault true;
-      ScaleOutput = lib.mkDefault true;
+  programs.konsole = {
+    enable = lib.mkDefault true;
+    defaultProfile = lib.mkDefault "hkk";
+    
+    extraConfig = {
+      KonsoleWindow = {
+        RemoveWindowTitleBarAndFrame   = lib.mkDefault true;
+        FocusFollowsMouse              = lib.mkDefault false;
+        ShowWindowTitleOnTitleBar      = lib.mkDefault true;
+        AllowMenuAccelerators          = lib.mkDefault false;
+        RememberWindowSize             = lib.mkDefault false;
+        UseSingleInstance              = lib.mkDefault false;
+        ForceNewTabs                   = lib.mkDefault false;
+        ShowProgressInTaskBar          = lib.mkDefault true;
+        EnableSecuritySensitiveDBusAPI = lib.mkDefault true;
+        ListenForZModemTerminalCodes   = lib.mkDefault false;
+      };
+      TabBar = {
+        TabBarPosition              = lib.mkDefault "Top";
+        TabBarVisibility            = lib.mkDefault "AlwaysHideTabBar";
+        NewTabButton                = lib.mkDefault false;
+        CloseTabButton              = lib.mkDefault "OnEachTab";
+        CloseTabOnMiddleMouseButton = lib.mkDefault true;
+        ExpandTabWidth              = lib.mkDefault false;
+        NewTabBehavior              = lib.mkDefault "PutNewTabAtTheEnd";
+        TabBarStyleSheet            = lib.mkDefault "QTabBar::tab { min-width: 2em ; max-width: 25em }";
+        TabBarUseUserStyleSheet     = lib.mkDefault false;
+        TabBarUserStyleSheetFile    = lib.mkDefault "";
+        SearchTabsButton            = lib.mkDefault "HideSearchTabsButton";
+        ShowContainerTabColor       = lib.mkDefault true;
+        ShowContainerStatusBar      = lib.mkDefault true;
+      };
+      SearchSettings = {
+        SearchCaseSensitive    = lib.mkDefault false;
+        SearchRegExpression    = lib.mkDefault true;
+        SearchHighlightMatches = lib.mkDefault true;
+        SearchReverseSearch    = lib.mkDefault false;
+        SearchNoWrap           = lib.mkDefault true;
+      };
+      SplitView = {
+        SplitViewVisibility = lib.mkDefault "ShowSplitHeaderWhenNeeded";
+        SplitDragHandleSize = lib.mkDefault "SplitDragHandleMedium";
+      };
+      LightDarkTheme = {
+        SyncProfileWithSystemTheme = lib.mkDefault true;
+        LightThemeProfile          = lib.mkDefault "_builtin_";
+        DarkThemeProfile           = lib.mkDefault "_builtin_";
+      };
+      ThumbnailsSettings = {
+        EnableThumbnails = lib.mkDefault true;
+        ThumbnailSize    = lib.mkDefault 128;
+        ThumbnailShift   = lib.mkDefault true;
+        ThumbnailAlt     = lib.mkDefault false;
+        ThumbnailCtrl    = lib.mkDefault false; 
+      };
+      PrintOptions = {
+        PrinterFriendly = lib.mkDefault true;
+        ScaleOutput     = lib.mkDefault false;
+      };
     };
 
-    TabBar.TabBarVisibility = lib.mkDefault "AlwaysHideTabBar";
-
-    UiSettings.ColorScheme = lib.mkDefault "";
-  };
-
-  programs.plasma.dataFile."konsole/Profile 1.profile" = {
-    Appearance = {
-      ColorScheme = lib.mkDefault "DarkPastels";
-    };
-
-    "Cursor Options" = {
-      CursorShape = lib.mkDefault 2;
-    };
-
-    General = {
-      Directory = lib.mkDefault config.home.homeDirectory;
-      Name = lib.mkDefault "Profile 1";
-      Parent = lib.mkDefault "FALLBACK/";
-      SemanticInputClick = lib.mkDefault true;
-      StartInCurrentSessionDir = lib.mkDefault false;
-    };
-
-    Scrolling = {
-      ScrollBarPosition = lib.mkDefault 2;
-    };
-
-    "Terminal Features" = {
-      BlinkingCursorEnabled = lib.mkDefault true;
-    };
-  };
-
-  programs.plasma.dataFile."konsole/DarkPastels.colorscheme" = {
-    Background.Color = lib.mkDefault "44,44,44";
-    BackgroundFaint.Color = lib.mkDefault "44,44,44";
-    BackgroundIntense.Color = lib.mkDefault "44,44,44";
-
-    Color0.Color = lib.mkDefault "63,63,63";
-    Color0Faint.Color = lib.mkDefault "52,52,52";
-    Color0Intense.Color = lib.mkDefault "112,144,128";
-
-    Color1.Color = lib.mkDefault "112,80,80";
-    Color1Faint.Color = lib.mkDefault "102,72,72";
-    Color1Intense.Color = lib.mkDefault "220,163,163";
-
-    Color2.Color = lib.mkDefault "96,180,138";
-    Color2Faint.Color = lib.mkDefault "87,163,124";
-    Color2Intense.Color = lib.mkDefault "114,213,163";
-
-    Color3.Color = lib.mkDefault "223,175,143";
-    Color3Faint.Color = lib.mkDefault "170,133,111";
-    Color3Intense.Color = lib.mkDefault "240,223,175";
-
-    Color4.Color = lib.mkDefault "154,184,215";
-    Color4Faint.Color = lib.mkDefault "117,141,161";
-    Color4Intense.Color = lib.mkDefault "148,191,243";
-
-    Color5.Color = lib.mkDefault "220,140,195";
-    Color5Faint.Color = lib.mkDefault "154,98,137";
-    Color5Intense.Color = lib.mkDefault "236,147,211";
-
-    Color6.Color = lib.mkDefault "140,208,211";
-    Color6Faint.Color = lib.mkDefault "107,159,161";
-    Color6Intense.Color = lib.mkDefault "147,224,227";
-
-    Color7.Color = lib.mkDefault "220,220,204";
-    Color7Faint.Color = lib.mkDefault "149,149,139";
-    Color7Intense.Color = lib.mkDefault "255,255,255";
-
-    Foreground.Color = lib.mkDefault "220,220,204";
-    ForegroundFaint.Color = lib.mkDefault "220,220,204";
-    ForegroundIntense.Color = lib.mkDefault "220,220,204";
-
-    General = {
-      Anchor = lib.mkDefault "0.5,0.5";
-      Blur = lib.mkDefault false;
-      ColorRandomization = lib.mkDefault false;
-      Description = lib.mkDefault "Dark Pastels";
-      FillStyle = lib.mkDefault "Tile";
-      Opacity = lib.mkDefault 1;
-      Wallpaper = lib.mkDefault "";
-      WallpaperFlipType = lib.mkDefault "NoFlip";
-      WallpaperOpacity = lib.mkDefault 1;
+    profiles.hkk = {
+      font = {
+        name = lib.mkDefault "JetBrainsMono Nerd Font";
+        size = lib.mkDefault 11;
+      };
+      colorScheme = lib.mkDefault "Breeze";
+      extraConfig = {
+        General = {
+          Directory                = lib.mkDefault config.home.homeDirectory;
+          LocalTabTitleFormat      = lib.mkDefault "%d : %n";
+          RemoteTabTitleFormat     = lib.mkDefault "(%u) %H";
+          StartInCurrentSessionDir = lib.mkDefault true;
+          TerminalColumns          = lib.mkDefault 110;   # TBC
+          TerminalRows             = lib.mkDefault 32;    # TBC
+          TerminalMargin           = lib.mkDefault 2;     # TBC
+          TerminalCenter           = lib.mkDefault true;
+          ShowTerminalSizeHint     = lib.mkDefault true;
+          DimWhenInactive          = lib.mkDefault false;
+          InvertSelectionColors    = lib.mkDefault false;
+          Icon                     = lib.mkDefault "computer";
+          Environment              = lib.mkDefault "TERM=xterm-256color, COLORTERM=truecolor";
+          SilenceSeconds           = lib.mkDefault 10;
+          SemanticHints            = lib.mkDefault 1;
+          SemanticUpDown           = lib.mkDefault true;
+          SemanticInputClick       = lib.mkDefault true;
+          InheritContainerContext  = lib.mkDefault false;
+          ContainerName            = lib.mkDefault "";
+        };
+        Appearance = {
+          AntiAliasFonts             = lib.mkDefault true;
+          BoldIntense                = lib.mkDefault true;
+          LineSpacing                = lib.mkDefault 0;    # TBC
+          TabColor                   = lib.mkDefault "";
+          TabActivityColor           = lib.mkDefault "";
+          DimmValue                  = lib.mkDefault 0;
+          BorderWhenActive           = lib.mkDefault true;
+          FocusBorderColor           = lib.mkDefault "128,128,128";
+          FontHinting                = lib.mkDefault false;
+          UseFontLineChararacters    = lib.mkDefault false;
+          UseFontBrailleChararacters = lib.mkDefault false;
+          WordMode                   = lib.mkDefault true;
+          WordModeAttr               = lib.mkDefault false;
+          WordModeAscii              = lib.mkDefault true;
+          WordModeBrahmic            = lib.mkDefault false;
+          WordModeCoding             = lib.mkDefault false;
+          IgnoreWcWidth              = lib.mkDefault false;
+        };
+        Scrolling = {
+          HistoryMode            = lib.mkDefault 1;
+          HistorySize            = lib.mkDefault 10000;
+          ScrollBarPosition      = lib.mkDefault 2;
+          ScrollFullPage         = lib.mkDefault false;
+          HighlightScrolledLines = lib.mkDefault true;
+          ReflowLines            = lib.mkDefault false;
+          MarkerColor            = lib.mkDefault "196,128,128";
+          MarkerSize             = lib.mkDefault 2;
+          SearchLineColor        = lib.mkDefault "128,128,0";
+          SearchLineOpacity      = lib.mkDefault 15;
+        };
+        "Cursor Options" = {
+          CursorShape           = lib.mkDefault 2;
+          UseCustomCursorColor  = lib.mkDefault false;
+          CustomCursorColor     = lib.mkDefault "255,255,255";
+          CustomCursorTextColor = lib.mkDefault "0,0,0";
+        };
+        "Terminal Features" = {
+          BlinkingCursorEnabled  = lib.mkDefault true;
+          AnimatingCursorEnabled = lib.mkDefault true;
+          BlinkingTextEnabled    = lib.mkDefault true;
+          FlowControlEnabled     = lib.mkDefault false;
+          BidiRenderingEnabled   = lib.mkDefault true;
+          BidiLineLTR            = lib.mkDefault true;
+          BidiTableDirOverride   = lib.mkDefault false;
+          BellMode               = lib.mkDefault 2;
+          VerticalLine           = lib.mkDefault true;
+          VerticalLineAtChar     = lib.mkDefault 80;
+          UrlHintsModifiers      = lib.mkDefault "33554432";    # Shift
+          ReverseUrlHints        = lib.mkDefault false;
+          PeekPrimaryKeySequence = lib.mkDefault "";
+          AutoSaveInterval       = lib.mkDefault 10000;
+          KittyKeyboardEnabled   = lib.mkDefault true;
+        };
+        "Interaction Options" = {
+          AutoCopySelectedText             = lib.mkDefault true;
+          CopyTextAsHTML                   = lib.mkDefault false;
+          ClearSelectionOnCopy             = lib.mkDefault false;
+          MouseWheelZoomEnabled            = lib.mkDefault true;
+          MiddleClickPasteMode             = lib.mkDefault 0;
+          RightClickPasteMode              = lib.mkDefault 0;
+          UnderlineLinksEnabled            = lib.mkDefault true;
+          UnderlineFilesEnabled            = lib.mkDefault true;
+          OpenLinksByDirectClickEnabled    = lib.mkDefault false;
+          TrimLeadingSpacesInSelectedText  = lib.mkDefault true;
+          TrimTrailingSpacesInSelectedText = lib.mkDefault true;
+          WordCharacters                   = lib.mkDefault ":@-./_~?&=%+#";
+          AllowMouseTracking               = lib.mkDefault true;
+          TripleClickMode                  = lib.mkDefault 0;
+          CtrlRequiredForDrag              = lib.mkDefault false;
+          DropUrlsAsText                   = lib.mkDefault true;
+          AlternateScrolling               = lib.mkDefault true;
+          AllowEscapedLinks                = lib.mkDefault false;
+          EscapedLinksSchema               = "http://;https://;file://";
+          ColorFilterEnabled               = lib.mkDefault true;
+          TextEditorCmd                    = lib.mkDefault 6;
+          TextEditorCmdCustom              = lib.mkDefault "konsole -e vim +\"call cursor(LINE,COLUMN)\" PATH";
+        };
+        Keyboard = {
+          KeyBindings = lib.mkDefault "default";
+        };
+        "Encoding Options" = {
+          DefaultEncoding = lib.mkDefault "";
+        };
+        "Badge Options" = {
+          BadgeEnabled      = false;
+          BadgeText         = lib.mkDefault "hkk";
+          BadgeColor        = lib.mkDefault "128,0,128";
+          BadgeFontFamily   = lib.mkDefault "JetBrains Mono";
+          BadgeFontSize     = lib.mkDefault 12;
+          BadgeTextOnly     = lib.mkDefault false;
+          BadgeTransparency = lib.mkDefault 180;
+        };
+      };
     };
   };
 }
