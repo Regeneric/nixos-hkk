@@ -2,6 +2,7 @@
 
 {
   imports = [
+    ./brave.nix
     ./discord.nix
   ];
 
@@ -11,6 +12,8 @@
     git.enable     = lib.mkDefault true;
     vim.enable     = lib.mkDefault true;
     htop.enable    = lib.mkDefault true;
+
     vesktop.enable = lib.mkDefault true;
+    brave.enable   = lib.mkDefault true;
   };
 }
