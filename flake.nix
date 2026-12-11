@@ -29,14 +29,28 @@
     sops-nix, 
     lanzaboote, 
     plasma-manager
-  } : {
+  } :
+  let
+    patchedLanzaboote = nixpkgs.legacyPackages.x86_64-linux.applyPatches {
+      name    = "lanzaboote-strict";
+      src     = lanzaboote.outPath;
+      patches = [ ./patches/lanzaboote.patch ];
+    }; 
+
+    lanzabooteModule = { pkgs, lib, ... }: {
+      imports = [ "${patchedLanzaboote}/nix/modules/lanzaboote.nix" ];
+
+      boot.lanzaboote.package = lib.mkDefault lanzaboote.packages.${pkgs.stdenv.hostPlatform.system}.lzbt;
+    };
+  in {
     nixosConfigurations.hkk-vm = nixpkgs.lib.nixosSystem {
       modules = [
         ./hosts/hkk-vm
         home-manager.nixosModules.home-manager
         disko.nixosModules.disko
         sops-nix.nixosModules.sops
-        lanzaboote.nixosModules.lanzaboote
+        # lanzaboote.nixosModules.lanzaboote
+        lanzabooteModule
 
         {
           home-manager.sharedModules = [
@@ -52,7 +66,8 @@
         home-manager.nixosModules.home-manager
         disko.nixosModules.disko
         sops-nix.nixosModules.sops
-        lanzaboote.nixosModules.lanzaboote      
+        # lanzaboote.nixosModules.lanzaboote
+        lanzabooteModule
 
         {
           home-manager.sharedModules = [

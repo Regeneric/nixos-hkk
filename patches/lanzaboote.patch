@@ -1,0 +1,10 @@
+--- a/nix/modules/lanzaboote.nix
++++ b/nix/modules/lanzaboote.nix
+@@ -85,6 +85,7 @@
+       "--components=${cfg.measuredBoot.pcrlockDirectory}"
+       "--policy=${cfg.measuredBoot.pcrlockPolicy}"
+       "--location=770"
++      "--strict=yes"
+     ]
+     ++ lib.map (pcr: "--pcr=${toString pcr}") cfg.measuredBoot.pcrs
+   );
