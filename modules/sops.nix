@@ -1,6 +1,10 @@
 { lib, pkgs, ... }:
 
 {
+  imports = [
+    ./sops-tpm
+  ];
+
   environment.systemPackages = with pkgs; [
     sops
     age

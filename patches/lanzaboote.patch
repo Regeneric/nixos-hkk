@@ -1,6 +1,21 @@
 --- a/nix/modules/lanzaboote.nix
 +++ b/nix/modules/lanzaboote.nix
-@@ -85,6 +85,7 @@
+@@ -49,8 +49,12 @@
+       ${lib.concatStringsSep "\n" (map mkInstallCommand efiSysMountPoints)}
+     ''
+     + lib.optionalString cfg.measuredBoot.enable ''
+-      echo "Predicting the PCR state for future boots..."
+-      ${makePolicyCommand}
++      if [ -e ${lib.escapeShellArg (toString cfg.measuredBoot.pcrlockPolicy)} ]; then
++        echo "Predicting the PCR state for future boots..."
++        ${makePolicyCommand}
++      else
++        echo "Initial TPM policy will be created on first boot."
++      fi
+     ''
+   );
+ 
+@@ -85,9 +89,18 @@
        "--components=${cfg.measuredBoot.pcrlockDirectory}"
        "--policy=${cfg.measuredBoot.pcrlockPolicy}"
        "--location=770"
@@ -8,3 +23,26 @@
      ]
      ++ lib.map (pcr: "--pcr=${toString pcr}") cfg.measuredBoot.pcrs
    );
++  bootMakePolicyCommand = pkgs.writeShellScript "pcrlock-make-policy" ''
++    unset PIN
++    if [ -e ${lib.escapeShellArg (toString cfg.measuredBoot.pcrlockPolicy)} ]; then
++      exec ${makePolicyCommand}
++    else
++      exec ${makePolicyCommand} --recovery-pin=query
++    fi
++  '';
+ in
+ {
+   imports = [
+@@ -502,9 +515,10 @@
+       # credential to the ESP if you're not using an automounted ESP.
+       after = [ "local-fs.target" ];
+ 
++      serviceConfig.TimeoutStartSec = "infinity";
+       serviceConfig.ExecStart = [
+         "" # unset previous value
+-        makePolicyCommand
++        "${bootMakePolicyCommand}"
+       ];
+     };
+     systemd.targets.sysinit = lib.mkIf cfg.measuredBoot.enable {
