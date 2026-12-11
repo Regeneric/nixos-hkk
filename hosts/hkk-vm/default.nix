@@ -15,6 +15,8 @@
   ];
 
   networking.hostName = lib.mkDefault "nixos";
+  
+  boot.initrd.systemd.emergencyAccess = false;
 
   home-manager = {
     useGlobalPkgs   = true;

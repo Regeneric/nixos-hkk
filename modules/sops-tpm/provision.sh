@@ -112,7 +112,7 @@ systemd-cryptenroll \
 
 rm -f "$runtime/password"
 
-@systemd@/lib/systemd/systemd-cryptsetup attach \
+@systemd@/bin/systemd-cryptsetup attach \
     "$mapper" "$work/age.luks" none \
     "tpm2-device=auto,tpm2-pcrlock=$policy,headless=yes,password-cache=no"
 

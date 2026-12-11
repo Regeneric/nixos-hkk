@@ -38,14 +38,14 @@ case "${1:-}" in
 
         options="tpm2-device=auto,tpm2-pcrlock=$policy,password-cache=no"
 
-        if @initrdSystemd@/lib/systemd/systemd-cryptsetup attach \
+        if @initrdSystemd@/bin/systemd-cryptsetup attach \
             sops-age "$image" none "$options,headless=yes"
         then
             tpm=true
         else
             echo "TPM unlock failed. Recovery password required."
 
-            @initrdSystemd@/lib/systemd/systemd-cryptsetup attach \
+            @initrdSystemd@/bin/systemd-cryptsetup attach \
                 sops-age "$image" none "$options"
 
             tpm=false
