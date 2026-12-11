@@ -18,14 +18,15 @@
     users = {
       root = {
         hashedPasswordFile = config.sops.secrets.root-password.path;
+        shell              = config.users.users.hkk.shell;
       };
 
       hkk = {
-        isNormalUser = true;
-        description = "hkk";
-        extraGroups = [ "networkmanager" "wheel" ];
+        isNormalUser    = true;
+        description     = "hkk";
+        extraGroups     = [ "networkmanager" "wheel" ];
         useDefaultShell = false;
-        shell = lib.mkDefault pkgs.zsh;
+        shell           = lib.mkDefault pkgs.zsh;
 
         hashedPasswordFile = config.sops.secrets.hkk-password.path;
       };

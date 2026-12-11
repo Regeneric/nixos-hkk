@@ -15,9 +15,10 @@
   networking.hostName = lib.mkDefault "hkk-tp";
 
   home-manager = {
-    useGlobalPkgs = true;
+    useGlobalPkgs   = true;
     useUserPackages = true;
-    users.hkk = ../../home/hkk/hkk-tp;
+    users.hkk       = ../../home/hkk/hkk-tp;
+    users.root      = ../../home/hkk/hkk-tp;
   };
 
   # Copy the NixOS configuration file and link it from the resulting system
