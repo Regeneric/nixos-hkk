@@ -1,9 +1,16 @@
 polkit.addRule(function(action, subject) {
-    if (action.id !== "org.hkk.ipsec.connect")
+    if (action.id !== "org.hkk.ipsec.connect" &&
+        action.id !== "org.hkk.ipsec.disconnect" &&
+        action.id !== "org.hkk.ipsec.status")
         return;
 
     if (subject.user !== "hkk" || !subject.local || !subject.active)
         return polkit.Result.NO;
 
-    return polkit.Result.AUTH_SELF;
+    if (action.id === "org.hkk.ipsec.connect")
+        return polkit.Result.AUTH_SELF;
+
+    if (action.id === "org.hkk.ipsec.disconnect" ||
+        action.id === "org.hkk.ipsec.status")
+        return polkit.Result.YES;
 });
