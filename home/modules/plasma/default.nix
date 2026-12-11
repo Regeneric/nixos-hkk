@@ -4,6 +4,8 @@
   imports = [
     ./plasma-look.nix
     ./plasma-panels.nix
+
+    ./widgets/plasma-ipsec.nix
   ];
 
   programs.plasma = {

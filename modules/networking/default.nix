@@ -2,7 +2,7 @@
 
 {
   imports = [
-    ./vpn-ipsec.nix
+    ./vpn-ipsec
   ];
 
   networking.networkmanager.enable = lib.mkDefault true;

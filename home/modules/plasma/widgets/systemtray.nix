@@ -1,8 +1,13 @@
-{ lib, ... }:
+{ config, osConfig, lib, ... }:
 
 let
   inherit (lib) mkDefault mkOption types;
   option = type: mkOption { inherit type; };
+
+  vpnItems = lib.optional (
+    config.programs.plasma.enable && 
+    osConfig.services.strongswan.enable  
+  ) "org.hkk.ipsec" ; 
 in
 {
   options.hkk.plasma.widgets.systemtray = {
@@ -33,10 +38,10 @@ in
     # ~/.config/plasma-org.kde.plasma.desktop-appletsrc
 
     config.General = {
-      extraItems              = mkDefault [];
+      extraItems              = mkDefault (vpnItems ++ []);
       disabledStatusNotifiers = mkDefault [];
       hiddenItems             = mkDefault [ "org.kde.merkuro.contact.applet" ];
-      shownItems              = mkDefault [];
+      shownItems              = mkDefault [ ];
       showAllItems            = mkDefault false;
       knownItems              = mkDefault [];
       iconOrder               = mkDefault [];
