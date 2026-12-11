@@ -12,7 +12,6 @@
     ./hkk-rebuild.nix
     ./journald.nix
     ./locale.nix
-    ./networking.nix
     ./nix.nix
     ./ntp.nix
     ./packages.nix
@@ -28,6 +27,7 @@
     ./swap.nix
     ./users.nix
 
+    ./networking
     ./programs
   ];
 }

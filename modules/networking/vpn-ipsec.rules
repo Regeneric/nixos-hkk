@@ -1,0 +1,9 @@
+polkit.addRule(function(action, subject) {
+    if (action.id !== "org.hkk.ipsec.connect")
+        return;
+
+    if (subject.user !== "hkk" || !subject.local || !subject.active)
+        return polkit.Result.NO;
+
+    return polkit.Result.AUTH_SELF;
+});
