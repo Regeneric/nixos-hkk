@@ -64,7 +64,7 @@
 
     profiles.hkk = {
       font = {
-        name = lib.mkDefault "JetBrainsMono Nerd Font";
+        name = lib.mkDefault "JetBrainsMono Nerd Font Mono";
         size = lib.mkDefault 11;
       };
       colorScheme = lib.mkDefault "Breeze";

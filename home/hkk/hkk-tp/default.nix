@@ -1,6 +1,6 @@
 {
   imports = [
     ../base.nix
-    ../../modules/shell.nix
+    ../../modules/shell
   ];
 }
