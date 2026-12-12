@@ -28,7 +28,7 @@
 +    if [ -e ${lib.escapeShellArg (toString cfg.measuredBoot.pcrlockPolicy)} ]; then
 +      exec ${makePolicyCommand}
 +    else
-+      exec ${makePolicyCommand} --recovery-pin=query
++      exit 0
 +    fi
 +  '';
  in

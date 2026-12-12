@@ -12,7 +12,9 @@
     ../../modules
   ];
 
-  networking.hostName = lib.mkDefault "hkk-tp";
+  networking.hostName                 = lib.mkDefault "hkk-tp";
+  boot.initrd.systemd.emergencyAccess = false; 
+  hkk.sops.tpm.enable                 = true;    # SOPS with TPM is opt-in
 
   home-manager = {
     useGlobalPkgs   = true;

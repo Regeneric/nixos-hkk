@@ -138,7 +138,7 @@
           BellMode               = lib.mkDefault 0;
           VerticalLine           = lib.mkDefault false;
           VerticalLineAtChar     = lib.mkDefault 80;
-          UrlHintsModifiers      = lib.mkDefault "33554432";    # Shift
+          UrlHintsModifiers      = lib.mkDefault "0";    # Shift
           ReverseUrlHints        = lib.mkDefault false;
           PeekPrimaryKeySequence = lib.mkDefault "";
           AutoSaveInterval       = lib.mkDefault 10000;
