@@ -1,7 +1,10 @@
 { config, lib, ... }:
 
 let
-  user = config.users.users.hkk;
+  users = [
+    config.users.users.hkk
+    config.users.users.root
+  ];
 
   keys = [
     "ansible"
@@ -11,32 +14,38 @@ let
   ];
 
   files = keys ++ map (key: "${key}.pub") keys;
-in
-{
-  systemd.tmpfiles.rules = [
-    "d ${user.home}/.ssh 0700 ${user.name} ${user.group} -"
-  ];
 
-  sops.secrets = lib.listToAttrs (
-    map (file: {
-      name = "ssh-${file}";
+  secretName = user: file: "ssh-${user.name}-${file}";
 
-      value = {
-        sopsFile = ../secrets/common.yaml;
+  userSecrets = user:
+    lib.listToAttrs (
+      map (file: {
+        name = secretName user file;
+
+        value = {
+          key = "ssh-${file}";
+          sopsFile = ../secrets/common.yaml;
+          owner = user.name;
+          group = user.group;
+          mode = if lib.hasSuffix ".pub" file then "0644" else "0400";
+          path = "${user.home}/.ssh/${file}";
+        };
+      }) files
+    ) // {
+      ${secretName user "config"} = {
+        sopsFile = ../secrets/ssh-config.enc;
+        format = "binary";
         owner = user.name;
         group = user.group;
-        mode = if lib.hasSuffix ".pub" file then "0644" else "0400";
-        path = "${user.home}/.ssh/${file}";
+        mode = "0400";
+        path = "${user.home}/.ssh/config";
       };
-    }) files
-  ) // {
-    ssh-config = {
-      sopsFile = ../secrets/ssh-config.enc;
-      format = "binary";
-      owner = user.name;
-      group = user.group;
-      mode = "0400";
-      path = "${user.home}/.ssh/config";
     };
-  };
+in
+{
+  systemd.tmpfiles.rules = map (user:
+    "d ${user.home}/.ssh 0700 ${user.name} ${user.group} -"
+  ) users;
+
+  sops.secrets = lib.mkMerge (map userSecrets users);
 }
