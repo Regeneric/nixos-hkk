@@ -4,6 +4,7 @@
   imports = [
     ./brave.nix
     ./discord.nix
+    ./fastfetch.nix
   ];
 
   home.packages = with pkgs; [];
