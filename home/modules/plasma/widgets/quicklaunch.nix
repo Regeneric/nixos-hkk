@@ -1,4 +1,4 @@
-{ lib, pkgs, ... }:
+{ config, lib, pkgs, ... }:
 
 let
   inherit (lib) mkOption types;
@@ -19,8 +19,9 @@ in
 
     config.General = {
       launcherUrls = lib.mkDefault [
-        "file://${pkgs.kdePackages.dolphin}/share/applications/org.kde.dolphin.desktop"
-        "file://${pkgs.kdePackages.konsole}/share/applications/org.kde.konsole.desktop"
+        "file:///etc/profiles/per-user/hkk/share/applications/brave-origin.desktop"
+        "file:///run/current-system/sw/share/applications/org.kde.dolphin.desktop"
+        "file:///run/current-system/sw/share/applications/org.kde.konsole.desktop"
       ];
 
       maxSectionCount = lib.mkDefault 1;
